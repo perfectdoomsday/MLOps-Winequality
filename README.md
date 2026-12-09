@@ -16,7 +16,7 @@ To create a new project:
 4. Model Trainer
 5. Model Evaluation- MLFLOW, Dagshub
 
-## Workflows - Followed Agile methodology
+## Workflows(for each pipeline) - Followed Agile methodology
 
 1. Update config.yaml
 2. Update schema.yaml
@@ -29,7 +29,7 @@ To create a new project:
 
 Notes:
 
-In `datascience` > `utils` > `commpon.py`:
+In `datascience` > `utils` > `common.py`:
 ``from box import ConfigBox``
 
 Used for accessing dicts key-values  
@@ -37,3 +37,14 @@ Used for accessing dicts key-values
 - Allows dict.key1
 
 ``from ensure import EnsureAnnotations``
+
+## Use of each Research notebook:
+1. Data Ingestion: Downloads the Red Wine Quality dataset from a configured URL, extracts the ZIP file, and stores the raw CSV data locally for further processing.
+
+2. Data Validation: Loads the wine quality dataset, checks its structure and missing values, and validates whether all dataset columns match the predefined schema.
+
+3. Data Transformation: Loads the validated dataset and splits it into 75% training and 25% testing datasets, saving both as separate CSV files.
+
+4. Model Trainer: Trains an ElasticNet regression model using the training dataset, separating input features from the target variable, and saves the trained model as a serialized file using Joblib.
+
+5. Model Evaluation: Evaluates the trained ElasticNet model on the test dataset by calculating RMSE, MAE, and R² scores, saves the evaluation metrics locally as a JSON file, and logs model parameters, performance metrics, and the trained model to MLflow (DagsHub).
